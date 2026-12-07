@@ -34,12 +34,11 @@ Luego se procedio a la creacion de los schemas (bronze, silver y gold). Y poster
 - Por Ubuntu, usando zcat archivo.tsv.gz | head -5, para ver las primeras 5 filas.
 - Por Databricks, usando:
 
-```
 read_files('path',
 format => 'CSV', sep => '\t',
 header => true,
 inferColumnTypes => false)
-```
+
 
 Una vez concluida la inspección, se procedió a la creacion de las Tablas name_basics, title_basics, title_principals, title_ratings y por supuesto, la carga de las mismas(ETL). Se inspecciono los datos de landing y bronze, los datos de las cargas coincidieron en todas las tablas demostrando así una carga exitosa.
 
