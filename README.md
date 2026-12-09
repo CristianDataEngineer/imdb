@@ -50,4 +50,22 @@ Por ultimo, se comenzó el análisis EDA sobre la capa bronze, y se creo el note
 3. `checks_de_carga`: grano, nulos y `\N`.
 4. `EDA`: explorar.
 5. `Hallazgos`: resultados de la exploracion.
+
+## Dia 2, Miercoles 9/12/2026:
+Se termino el EDA de bronze y se cargo silver de las 4 tablas.
+
+En silver, `\N` pasa a NULL. Los años, los votos, el runtime y el ordering quedan en INT. averageRating queda en DECIMAL(3,1). isAdult queda en BOOLEAN.
+
+En title_basics se dejaron afuera 29 filas: el titulo arranca con comillas y un tab corre las columnas, asi que isAdult trae un año. No se arreglaron.
+
+El grano quedo asi: title_basics y title_ratings por tconst, name_basics por nconst, title_principals por tconst + ordering.
+
+## Notebooks en este orden:
+
+### Silver
+
+0. `DDL`: crear las tablas con los tipos finales.
+1. `ETL`: cargar desde bronze, `\N` a NULL.
+2. `checks_de_carga`: filas, nulos y grano.
+
 ```
